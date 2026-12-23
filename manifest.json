@@ -1,0 +1,10 @@
+{
+  "name": "Lena's Cycle",
+  "short_name": "Lena's Cycle",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9fb",
+  "theme_color": "#fff4f8",
+  "description": "Private Zyklusübersicht für Lena"
+}

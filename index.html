@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<title>Lena's Cycle</title>
+<style>
+:root{--pink:#d85d91;--dark:#57384d;--muted:#967e8d;--pale:#fff0f5;--lilac:#f2edff;--line:#f1dce6}
+*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:var(--dark);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:560px;margin:auto;padding:20px 17px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:10px 0 18px}.logo{font-size:23px;font-weight:850;color:var(--pink)}.sub,.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.hero{background:linear-gradient(135deg,#fbe4ee,#f4eaff);border-radius:27px;padding:24px;position:relative;overflow:hidden;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#b75b83}.hero h1{font-size:31px;line-height:1.12;margin:9px 0;color:var(--dark)}.hero p{font-size:13px;color:#896779;max-width:78%}.flower{position:absolute;right:17px;bottom:15px;font-size:48px}
+nav{display:flex;background:#f6eaf0;border-radius:17px;padding:4px;gap:3px;margin:17px 0}nav button{flex:1;background:transparent;color:var(--muted);padding:11px 3px;font-size:12px}nav button.active{background:white;color:var(--pink);box-shadow:0 2px 9px #a55c7d18}
+h2{font-size:19px;margin:18px 0 11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:white;border-radius:21px;padding:16px;margin:10px 0;box-shadow:0 3px 14px #7d45600c}.pink{background:var(--pale)}.lav{background:var(--lilac)}.green{background:#edf7ef}.label{font-size:10px;font-weight:800;letter-spacing:1px;color:#a27f91}.value{font-size:17px;font-weight:800;line-height:1.4;margin:8px 0 3px}.hint{font-size:11px;color:var(--muted)}
+button{border:0;border-radius:15px;padding:14px 16px;background:var(--pink);color:white;font-weight:800;font-size:14px;cursor:pointer;width:100%;margin-top:8px}button.secondary{background:var(--pale);color:var(--pink);border:1px solid var(--line)}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--dark);font-size:16px;margin:6px 0 12px}label{font-size:13px;font-weight:700;display:block;margin-top:8px}.tiny{font-size:11px;color:#a38d9a;line-height:1.5}.entry{border-bottom:1px solid var(--line);padding:12px 0}.entry strong{display:block}.hidden{display:none!important}.auth{max-width:420px;margin:14vh auto;padding:24px}.auth h1{font-size:30px}.footer{text-align:center;color:#c28da7;font-size:12px;margin:24px 0}
+</style>
+</head>
+<body>
+<main id="lock" class="auth">
+  <div class="logo">♡ Lena's Cycle</div>
+  <h1 id="lockTitle">Dein privater Raum 🌷</h1>
+  <p class="muted" id="lockText">Lege deine persönliche PIN fest, damit deine Zyklusdaten privat bleiben.</p>
+  <input id="pin1" type="password" inputmode="numeric" maxlength="6" placeholder="PIN (4–6 Ziffern)">
+  <input id="pin2" class="hidden" type="password" inputmode="numeric" maxlength="6" placeholder="PIN wiederholen">
+  <button id="unlockBtn">PIN speichern ♡</button>
+  <p class="tiny">Die Daten bleiben lokal auf diesem Gerät. Bitte sichere auch dein Handy mit einer Gerätesperre.</p>
+</main>
+
+<main id="app" class="hidden">
+  <div class="top"><div><div class="logo">♡ Lena's Cycle</div><div class="sub">Dein Zyklus. Dein Rhythmus.</div></div><span>🌷</span></div>
+  <section class="hero"><div class="eyebrow">HALLO LENA ✨</div><h1>Alles im eigenen<br>Rhythmus.</h1><p id="cycleDay">Trage deine Periode ein, um deinen Zyklus zu verfolgen.</p><div class="flower">🌸</div></section>
+  <nav>
+    <button class="active" data-tab="today">Heute</button>
+    <button data-tab="calendar">Kalender</button>
+    <button data-tab="stats">Übersicht</button>
+  </nav>
+  <section id="today">
+    <h2>Dein Überblick 💗</h2>
+    <div class="grid">
+      <div class="card pink"><div class="label">NÄCHSTE PERIODE</div><div class="value" id="nextDate">Noch keine Daten</div><div class="hint">ungefähre Vorhersage</div></div>
+      <div class="card lav"><div class="label">EISPRUNG CA.</div><div class="value" id="ovuDate">Noch keine Daten</div><div class="hint">rechnerische Schätzung</div></div>
+    </div>
+    <div class="card green"><div class="label">🌷 FRUCHTBARES FENSTER · SCHÄTZUNG</div><div class="value" id="fertile">Noch keine Daten</div></div>
+    <h2>Periode eintragen 🩸</h2>
+    <div class="card">
+      <label for="start">Erster Tag</label><input id="start" type="date">
+      <label for="end">Letzter Tag</label><input id="end" type="date">
+      <button id="save">Periode speichern ♡</button>
+    </div>
+    <p class="tiny">Vorhersagen sind Schätzungen und keine Verhütungsmethode. Ein Kalender kann den Eisprung nicht sicher bestimmen.</p>
+  </section>
+  <section id="calendar" class="hidden"><h2>Deine bisherigen Einträge 📅</h2><div class="card" id="history">Noch keine Einträge.</div></section>
+  <section id="stats" class="hidden"><h2>Deine Zyklus-Statistik ✨</h2>
+    <div class="card"><div class="label">ZYKLUSLÄNGE</div><div class="value"><span id="cycleValue">28</span> Tage</div><input id="cycle" type="range" min="21" max="35" value="28"><div class="hint">Stelle deinen durchschnittlichen Abstand zwischen Periodenstarts ein.</div></div>
+    <div class="card"><div class="label">ERFASSTE PERIODEN</div><div class="value" id="count">0</div></div>
+    <button class="secondary" id="lockNow">App jetzt sperren 🔒</button>
+  </section>
+  <div class="footer">Mit Liebe gemacht für Lena ♡</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+const add=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const diff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000);
+let entries=JSON.parse(localStorage.getItem('lc_entries')||'[]');
+let cycle=Number(localStorage.getItem('lc_cycle')||28);
+let pinHash=localStorage.getItem('lc_pin')||'';
+let setup=!pinHash;
+async function hash(v){const data=new TextEncoder().encode(v);const digest=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function showApp(){ $('lock').classList.add('hidden');$('app').classList.remove('hidden');render(); }
+$('pin2').classList.toggle('hidden',!setup);
+$('lockTitle').textContent=setup?'Dein privater Raum 🌷':'Willkommen zurück, Lena 🌷';
+$('lockText').textContent=setup?'Lege eine PIN aus 4 bis 6 Ziffern fest.':'Gib deine PIN ein, um deinen Zykluskalender zu öffnen.';
+$('unlockBtn').textContent=setup?'PIN speichern ♡':'App entsperren';
+$('unlockBtn').onclick=async()=>{
+ const p=$('pin1').value;
+ if(!/^\d{4,6}$/.test(p)){alert('Bitte eine PIN aus 4 bis 6 Ziffern eingeben.');return}
+ if(setup){if(p!==$('pin2').value){alert('Die PINs stimmen nicht überein.');return}pinHash=await hash(p);localStorage.setItem('lc_pin',pinHash);showApp()}
+ else if(await hash(p)===pinHash)showApp();else{ $('pin1').value='';alert('Falsche PIN. Bitte erneut versuchen.')}
+};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['today','calendar','stats'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
+$('cycle').value=cycle;$('cycleValue').textContent=cycle;
+$('cycle').oninput=e=>{cycle=Number(e.target.value);localStorage.setItem('lc_cycle',cycle);$('cycleValue').textContent=cycle;render()};
+$('save').onclick=()=>{
+ const a=$('start').value,b=$('end').value;
+ if(!a||!b||b<a){alert('Bitte gültige Start- und Enddaten auswählen.');return}
+ entries.push({start:a,end:b});entries.sort((x,y)=>y.start.localeCompare(x.start));localStorage.setItem('lc_entries',JSON.stringify(entries));render();alert('Dein Eintrag wurde gespeichert 💗');
+};
+$('lockNow').onclick=()=>{ $('app').classList.add('hidden');$('lock').classList.remove('hidden');$('pin1').value='';};
+function render(){
+ entries.sort((a,b)=>b.start.localeCompare(a.start));const latest=entries[0],today=new Date().toISOString().slice(0,10);
+ $('count').textContent=entries.length;
+ if(latest){
+  const next=add(latest.start,cycle),ovu=add(latest.start,cycle-14),fs=add(latest.start,cycle-19),fe=add(latest.start,cycle-13);
+  $('nextDate').textContent=fmt(next);$('ovuDate').textContent=fmt(ovu);$('fertile').textContent=fmt(fs)+' – '+fmt(fe);
+  const day=diff(latest.start,today)+1;$('cycleDay').textContent=day>0?`Heute ungefähr Zyklustag ${day}.`:'Dein letzter Eintrag liegt in der Zukunft.';
+ }else{$('nextDate').textContent='Noch keine Daten';$('ovuDate').textContent='Noch keine Daten';$('fertile').textContent='Noch keine Daten';}
+ $('history').innerHTML=entries.length?entries.map(e=>`<div class="entry"><strong>🩷 ${fmt(e.start)} – ${fmt(e.end)}</strong><span class="hint">${diff(e.start,e.end)+1} Tage eingetragen</span></div>`).join(''):'Noch keine Einträge.';
+}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
